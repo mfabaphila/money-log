@@ -1,0 +1,29 @@
+.finances{
+  
+    display: flex;
+    width: 70%;
+    max-width: 650px;
+    margin: auto;
+}
+
+.income input, .expenses input{
+    height: 30px;
+ 
+width: 80%;
+box-sizing: border-box;
+}
+
+.income label, .expenses label{
+ 
+    width: 300px;
+    display: block;
+}
+
+fieldset{
+    border: 2px solid salmon;
+    height: 350px;
+    box-shadow: 10px 12px 18px rgba(0, 0, 0, 0.12);
+       background-color: #f8f9fa;
+       border-radius: 15px;
+       margin: 10px;
+}

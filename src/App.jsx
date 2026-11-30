@@ -56,7 +56,7 @@ setMonth("");
 return(
   <>
   <h1>Enter your details below</h1>
-  <form className="finances" onSubmit={newIncome}>
+  <form  onSubmit={newIncome}>
 
     <label>Select a month</label>
   <select value={month} onChange={(e)=>setMonth(e.target.value)} required>
@@ -74,7 +74,8 @@ return(
     <option value="November">November</option>
     <option value="December">December</option>
   </select>
-
+  <div className='finances'>
+<div className="income">
   <fieldset>
     <legend>Incomes</legend>
     <label htmlFor="Salary">Salary</label>
@@ -118,8 +119,19 @@ placeholder="R"
 onChange ={(e)=>setOtherIncome(e.target.value)}
 required
     />
-<h2>{totalIncome}</h2>
+<h3>Total Income R{totalIncome}</h3>
   </fieldset>
+
+  <label>Spent on what?</label>
+<input
+  type="text"
+  value={spending}
+  onChange={(e) => setSpending(e.target.value)}
+  placeholder="What is the plan with the remaining amount"
+/>
+
+   </div>
+   <div className='expenses'>
   <fieldset>
     <legend>Expenses</legend>
  
@@ -171,21 +183,21 @@ placeholder="R"
 onChange ={(e)=>setOtherExpenses(e.target.value)}
 required
     />
-    <label>Total Expenses</label>
-    <h2>{totalExpenses}</h2>
+    <h3>Total expenses R{totalExpenses}</h3>
   </fieldset>
-  <label>Remaining amount</label>
-  <h3>{remaining}</h3>
-
-  <label>Spent on what?</label>
-<input
-  type="text"
-  value={spending}
-  onChange={(e) => setSpending(e.target.value)}
-  placeholder="What is the plan with the remaining amount"
-/>
+  <h3>Remaining R{remaining}</h3>
 <button type='submit'>Add to Budget</button>
+  
+   </div>
+    </div>
+
+
+
+  
+
+
   </form>
+
    
   <table>
     <thead>

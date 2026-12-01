@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 
 import './App.css'
 
@@ -9,7 +9,7 @@ export default function App(){
   const [commission, setCommission] = useState("");
   const [collectedDebt, setCollectedDebt] = useState("");
   const [otherIncome, setOtherIncome] = useState("");
-
+const[weather, setWeather]= useState("")
   const [rent, setRent] = useState("");
   const [groceries, setGroceries] = useState("");
   const [transport, setTransport] = useState("");
@@ -52,14 +52,25 @@ setMonth("");
     setOtherExpenses("");
     setSpending("");
 }
+useEffect(()=>{
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=-33.9249&longitude=18.4241&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=Africa%2FJohannesburg")
+    .then((results)=>results.json())
+    .then((data)=>{
+      setWeather(data.current.temperature_2m.toFixed(2) + "°C")
+    })
+},
+    [])
+
 
 return(
   <>
   <h1>Enter your details below</h1>
-  <form  onSubmit={newIncome}>
-
+   <p>{weather}</p>
+<form onSubmit={newIncome}>
+    <div className='calender'>
     <label>Select a month</label>
-  <select value={month} onChange={(e)=>setMonth(e.target.value)} required>
+   
+  <select id='calender' value={month} onChange={(e)=>setMonth(e.target.value)} required>
     <option value="">Select a month</option>
 <option value="January">January</option>
 <option value="February">February</option>
@@ -74,6 +85,7 @@ return(
     <option value="November">November</option>
     <option value="December">December</option>
   </select>
+   </div>
   <div className='finances'>
 <div className="income">
   <fieldset>

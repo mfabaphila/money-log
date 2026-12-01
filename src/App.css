@@ -27,3 +27,16 @@ fieldset{
        border-radius: 15px;
        margin: 10px;
 }
+
+h1{
+    width: 400px;
+    margin: 20px auto;
+  ;
+}
+
+.calender{
+width: 400px;
+height: 25px;
+margin: auto;
+  
+}

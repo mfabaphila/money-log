@@ -1,15 +1,16 @@
-import { useState } from 'react'
-
+import { useState,useEffect } from 'react'
 import './App.css'
+import Login from "./login";
 
 export default function App(){
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [month, setMonth] = useState("")
   const [basicSalary, setBasicSalary] = useState("");
   const [bonuses, setBonuses] = useState("");
   const [commission, setCommission] = useState("");
   const [collectedDebt, setCollectedDebt] = useState("");
   const [otherIncome, setOtherIncome] = useState("");
-
+const[weather, setWeather]= useState("")
   const [rent, setRent] = useState("");
   const [groceries, setGroceries] = useState("");
   const [transport, setTransport] = useState("");
@@ -52,14 +53,28 @@ setMonth("");
     setOtherExpenses("");
     setSpending("");
 }
+useEffect(()=>{
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=-33.9249&longitude=18.4241&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=Africa%2FJohannesburg")
+    .then((results)=>results.json())
+    .then((data)=>{
+      setWeather(data.current.temperature_2m.toFixed(2) + "°C")
+    })
+},
+    [])
+if (!isLoggedIn) {
+  return <Login setIsLoggedIn={setIsLoggedIn} />;
+}
 
 return(
   <>
-  <h1>Enter your details below</h1>
-  <form className="finances" onSubmit={newIncome}>
 
+  <h1>Enter your details below</h1>
+   
+<form onSubmit={newIncome}>
+    <div className='calender'>
     <label>Select a month</label>
-  <select value={month} onChange={(e)=>setMonth(e.target.value)} required>
+   
+  <select id='calender' value={month} onChange={(e)=>setMonth(e.target.value)} required>
     <option value="">Select a month</option>
 <option value="January">January</option>
 <option value="February">February</option>
@@ -74,7 +89,9 @@ return(
     <option value="November">November</option>
     <option value="December">December</option>
   </select>
-
+   </div>
+  <div className='finances'>
+<div className="income">
   <fieldset>
     <legend>Incomes</legend>
     <label htmlFor="Salary">Salary</label>
@@ -118,8 +135,20 @@ placeholder="R"
 onChange ={(e)=>setOtherIncome(e.target.value)}
 required
     />
-<h2>{totalIncome}</h2>
+<h3>Total Income R{totalIncome}</h3>
+<p style={{color:'salmon'}}>{weather}</p>
   </fieldset>
+
+  <label>Spent on what?</label>
+<input
+  type="text"
+  value={spending}
+  onChange={(e) => setSpending(e.target.value)}
+  placeholder="What is the plan with the remaining amount"
+/>
+
+   </div>
+   <div className='expenses'>
   <fieldset>
     <legend>Expenses</legend>
  
@@ -171,22 +200,16 @@ placeholder="R"
 onChange ={(e)=>setOtherExpenses(e.target.value)}
 required
     />
-    <label>Total Expenses</label>
-    <h2>{totalExpenses}</h2>
+    <h3>Total expenses R{totalExpenses}</h3>
   </fieldset>
-  <label>Remaining amount</label>
-  <h3>{remaining}</h3>
-
-  <label>Spent on what?</label>
-<input
-  type="text"
-  value={spending}
-  onChange={(e) => setSpending(e.target.value)}
-  placeholder="What is the plan with the remaining amount"
-/>
+  <h3>Remaining R{remaining}</h3>
 <button type='submit'>Add to Budget</button>
+  
+   </div>
+    </div>
   </form>
-   
+
+   <div className="table-wrap"> 
   <table>
     <thead>
         <tr>
@@ -210,7 +233,7 @@ required
     )}
     </tbody>
   </table>
-
+</div>
   </>
 )
 }

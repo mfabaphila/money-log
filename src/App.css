@@ -1,0 +1,59 @@
+.finances{
+  
+    display: flex;
+    width: 70%;
+    max-width: 650px;
+    margin: auto;
+}
+
+.income input, .expenses input{
+    height: 30px;
+ 
+width: 80%;
+box-sizing: border-box;
+}
+
+.income label, .expenses label{
+ 
+    width: 300px;
+    display: block;
+}
+
+fieldset{
+    border: 2px solid salmon;
+    height: 350px;
+    box-shadow: 10px 12px 18px rgba(0, 0, 0, 0.12);
+       background-color: #f8f9fa;
+       border-radius: 15px;
+       margin: 10px;
+}
+
+h1{
+    width: 400px;
+    margin: 20px auto;
+}
+
+.calender{
+width: 400px;
+height: 25px;
+margin: auto;
+  
+}
+
+td, th{
+    border-collapse: collapse;
+    border: 2px solid burlywood;
+    padding: 5px;
+    
+}
+
+table-wrap{
+    width: 90%;
+    max-width: 700px;
+    margin: auto;
+    overflow-x: auto;
+}
+
+table{
+border-collapse: collapse;
+}
